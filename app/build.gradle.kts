@@ -32,6 +32,7 @@ android {
     defaultConfig {
         applicationId = "io.github.xororz.localdream"
         minSdk = 28
+//        minSdk = 31
         targetSdk = 37
         versionCode = 75
         versionName = "3.0.0-alpha.9"
@@ -41,6 +42,7 @@ android {
             useSupportLibrary = true
         }
         ndk {
+            //noinspection ChromeOsAbiSupport
             abiFilters += "arm64-v8a"
         }
     }
@@ -65,7 +67,6 @@ android {
             enableSplit = false
         }
     }
-
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("release")
@@ -77,17 +78,14 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
     buildFeatures {
         compose = true
         buildConfig = true
     }
-
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -96,9 +94,7 @@ android {
             useLegacyPackaging = true
         }
     }
-
     flavorDimensions += "version"
-
     productFlavors {
         create("basic") {
             dimension = "version"
@@ -134,7 +130,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
