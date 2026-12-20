@@ -107,10 +107,7 @@ android {
     }
 }
 
-kotlin {
-    compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-    }
+
 }
 
 androidComponents {
@@ -120,7 +117,9 @@ androidComponents {
             if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
                 output.outputFileName.set("LocalDream_armv8a_$versionName.apk")
             }
-        }
+    debug {
+    signingConfig = signingConfigs.getByName("debug")
+}    }
     }
 }
 
